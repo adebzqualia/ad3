@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "countries": [
+    {
+      "schema_version": 1,
+      "country": "France",
+      "status": "PASS",
+      "integrity_status": "PASS",
+      "input_status": "VALID",
+      "original_file": "C:\\Users\\adnan\\Documents\\ChatGPT\\POPS_AD3\\demo\\originals\\France.xlsx",
+      "returned_file": "C:\\Users\\adnan\\Documents\\ChatGPT\\POPS_AD3\\demo\\returned\\France.xlsx",
+      "original_sha256": "d5873e3c4312d42156d1b230f21a6e3b39bd6f5270b7666e7befa4402dd018a3",
+      "returned_sha256": "6b6dff35e89a9075ae2b84ca297a865ea4cf0649f37a2b961139f2e5ac6f04a9",
+      "kpi_sheet": "KPI Data",
+      "kpi_header_row": 4,
+      "kpi_input_columns": 4,
+      "summary": {
+        "finding_groups": 0,
+        "primary_deviations": 0,
+        "invalid_inputs": 0,
+        "valid_changes": 3,
+        "symptoms": 0
+      },
+      "groups": [],
+      "invalid_input_groups": [],
+      "valid_change_groups": [
+        {
+          "category": "authorized_change",
+          "code": "valid_kpi_input",
+          "title": "Authorized KPI input changes",
+          "severity": "info",
+          "sheet": "KPI Data",
+          "period": "Actual\n2025",
+          "count": 1,
+          "range": "E5",
+          "bounding_range": "E5",
+          "bounds": {
+            "min_row": 5,
+            "min_column": 5,
+            "max_row": 5,
+            "max_column": 5
+          },
+          "summary": "1 findings in E5 on KPI Data.",
+          "samples": [
+            {
+              "category": "authorized_change",
+              "code": "valid_kpi_input",
+              "title": "Authorized KPI input changes",
+              "severity": "info",
+              "sheet": "KPI Data",
+              "cell": "E5",
+              "row": 5,
+              "column": 5,
+              "expected": "(blank)",
+              "actual": "125",
+              "kpi": "REV_001",
+              "period": "Actual\n2025",
+              "detail": "The original value was an accepted blank, dash, or zero placeholder."
+            }
+          ],
+          "omitted_count": 0,
+          "is_rollup": false,
+          "cluster_kind": "spatial",
+          "area_count": 1,
+          "unlocated_count": 0,
+          "group_id": "group-0001"
+        },
+        {
+          "category": "authorized_change",
+          "code": "valid_kpi_input",
+          "title": "Authorized KPI input changes",
+          "severity": "info",
+          "sheet": "KPI Data",
+          "period": "FORECAST 2\nfévr-26",
+          "count": 1,
+          "range": "G7",
+          "bounding_range": "G7",
+          "bounds": {
+            "min_row": 7,
+            "min_column": 7,
+            "max_row": 7,
+            "max_column": 7
+          },
+          "summary": "1 findings in G7 on KPI Data.",
+          "samples": [
+            {
+              "category": "authorized_change",
+              "code": "valid_kpi_input",
+              "title": "Authorized KPI input changes",
+              "severity": "info",
+              "sheet": "KPI Data",
+              "cell": "G7",
+              "row": 7,
+              "column": 7,
+              "expected": "(blank)",
+              "actual": "0.42",
+              "kpi": "MIX_003",
+              "period": "FORECAST 2\nfévr-26",
+              "detail": "The original value was an accepted blank, dash, or zero placeholder."
+            }
+          ],
+          "omitted_count": 0,
+          "is_rollup": false,
+          "cluster_kind": "spatial",
+          "area_count": 1,
+          "unlocated_count": 0,
+          "group_id": "group-0002"
+        },
+        {
+          "category": "authorized_change",
+          "code": "valid_kpi_input",
+          "title": "Authorized KPI input changes",
+          "severity": "info",
+          "sheet": "KPI Data",
+          "period": "FORECAST 2\njanv-26",
+          "count": 1,
+          "range": "F6",
+          "bounding_range": "F6",
+          "bounds": {
+            "min_row": 6,
+            "min_column": 6,
+            "max_row": 6,
+            "max_column": 6
+          },
+          "summary": "1 findings in F6 on KPI Data.",
+          "samples": [
+            {
+              "category": "authorized_change",
+              "code": "valid_kpi_input",
+              "title": "Authorized KPI input changes",
+              "severity": "info",
+              "sheet": "KPI Data",
+              "cell": "F6",
+              "row": 6,
+              "column": 6,
+              "expected": "(blank)",
+              "actual": "90",
+              "kpi": "VOL_002",
+              "period": "FORECAST 2\njanv-26",
+              "detail": "The original value was an accepted blank, dash, or zero placeholder."
+            }
+          ],
+          "omitted_count": 0,
+          "is_rollup": false,
+          "cluster_kind": "spatial",
+          "area_count": 1,
+          "unlocated_count": 0,
+          "group_id": "group-0003"
+        }
+      ],
+      "symptom_groups": [],
+      "coverage_notes": [
+        "Compared worksheet inventory/order/visibility, populated cell values and formulas, KPI row/header structure, merged ranges, data validation, Excel tables, user-defined names, and external workbook-link targets.",
+        "Formula cached results, calculation chains, visual formatting, charts, shapes/images, comments, conditional formatting, print/view state, Pivot internals, Power Query, and data-model internals are outside V1 scope.",
+        "KPI completeness is not scored in V1 because mandatory versus optional inputs have not been defined.",
+        "Authorized input detection is based on the original KPI table: period-like headers plus an unchanged KPI identity at the same row."
+      ],
+      "report_file": "countries/france.html"
+    }
+  ]
+}

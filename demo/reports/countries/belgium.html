@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Belgium · POPS integrity report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #132238;
+  --muted: #607087;
+  --subtle: #8996a8;
+  --line: #dbe3ec;
+  --line-strong: #c7d2df;
+  --surface: #ffffff;
+  --surface-soft: #f5f8fb;
+  --canvas: #edf3f8;
+  --navy: #0b2948;
+  --blue: #1769aa;
+  --blue-soft: #e7f2fb;
+  --green: #16734a;
+  --green-soft: #e7f6ef;
+  --amber: #9a6100;
+  --amber-soft: #fff3d7;
+  --red: #b4232c;
+  --red-soft: #fdebed;
+  --violet: #6845a5;
+  --violet-soft: #f0eafd;
+  --shadow: 0 14px 34px rgba(24, 48, 77, .09);
+  --radius: 16px;
+  --radius-sm: 10px;
+  font-family: Inter, Aptos, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% -10%, rgba(77, 157, 214, .16), transparent 30rem),
+    radial-gradient(circle at 95% 3%, rgba(61, 126, 104, .10), transparent 25rem),
+    var(--canvas);
+  line-height: 1.5;
+}
+a { color: var(--blue); text-underline-offset: .18em; }
+a:hover { color: #0c4e84; }
+button, input, select { font: inherit; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 3px solid rgba(23, 105, 170, .32);
+  outline-offset: 2px;
+}
+.skip-link {
+  position: fixed; z-index: 100; left: 1rem; top: .5rem; padding: .65rem 1rem;
+  color: white; background: var(--navy); border-radius: .5rem; transform: translateY(-150%);
+}
+.skip-link:focus { transform: translateY(0); }
+.site-header {
+  color: white;
+  background: linear-gradient(122deg, #071d34 0%, #0b3559 60%, #105b79 100%);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.header-inner, .page-shell { width: min(1460px, calc(100% - 3rem)); margin-inline: auto; }
+.header-inner { padding: 2rem 0 4.5rem; }
+.topline { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; color: white; text-decoration: none; font-weight: 720; letter-spacing: .01em; }
+.brand-mark {
+  display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid rgba(255,255,255,.3);
+  border-radius: .55rem; background: rgba(255,255,255,.1); font-size: .76rem; letter-spacing: .08em;
+}
+.back-link { color: #dceefe; font-size: .9rem; font-weight: 650; text-decoration: none; }
+.back-link:hover { color: white; text-decoration: underline; }
+.hero { margin-top: 2.5rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end; }
+.hero-kicker, .section-eyebrow {
+  margin: 0 0 .45rem; color: #70c2ec; font-size: .76rem; line-height: 1.2; font-weight: 780;
+  letter-spacing: .1em; text-transform: uppercase;
+}
+.hero h1 { max-width: 930px; margin: 0; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.04; letter-spacing: -.04em; }
+.hero-description { max-width: 760px; margin: .9rem 0 0; color: #c7dced; font-size: 1rem; }
+.hero-status { align-self: center; }
+.status-badge {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 1.8rem; padding: .32rem .68rem;
+  border: 1px solid transparent; border-radius: 999px; font-size: .74rem; font-weight: 800; letter-spacing: .035em;
+}
+.hero-status .status-badge { padding: .55rem .85rem; box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+.status-dot { width: .46rem; height: .46rem; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgba(255,255,255,.25); }
+.status-pass { color: #0f6640; background: var(--green-soft); border-color: #b9e5ce; }
+.status-fail { color: #a51620; background: var(--red-soft); border-color: #f2c0c5; }
+.status-warn { color: #825000; background: var(--amber-soft); border-color: #efd69a; }
+.status-neutral { color: #4f6074; background: #edf1f5; border-color: #d6dee7; }
+.page-shell { position: relative; margin-top: -2.5rem; padding-bottom: 4rem; }
+.metric-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .85rem; margin-bottom: 1.2rem; }
+.metric-card {
+  min-width: 0; padding: 1.05rem 1.15rem; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-sm); box-shadow: 0 8px 20px rgba(26, 50, 80, .06); border-top: 3px solid var(--line-strong);
+}
+.metric-pass { border-top-color: #36a56f; }
+.metric-fail { border-top-color: #d44a53; }
+.metric-warn { border-top-color: #d69a28; }
+.metric-info { border-top-color: #4b91c5; }
+.metric-label { display: block; color: var(--muted); font-size: .72rem; font-weight: 760; letter-spacing: .055em; text-transform: uppercase; }
+.metric-value { display: block; margin-top: .28rem; overflow-wrap: anywhere; font-size: clamp(1.28rem, 2.2vw, 1.75rem); line-height: 1.2; }
+.metric-note { display: block; margin-top: .25rem; color: var(--subtle); font-size: .74rem; }
+.report-section {
+  margin-top: 1.2rem; padding: 1.45rem; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1rem; }
+.section-heading h2 { margin: 0; font-size: 1.22rem; letter-spacing: -.018em; }
+.section-heading p:not(.section-eyebrow) { max-width: 850px; margin: .3rem 0 0; color: var(--muted); font-size: .91rem; }
+.section-eyebrow { color: var(--blue); }
+.metadata-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin: 0; }
+.metadata-grid > div, .coverage-list > div {
+  min-width: 0; padding: .78rem .9rem; background: var(--surface-soft); border: 1px solid #e4eaf1; border-radius: .65rem;
+}
+.metadata-grid dt, .coverage-list dt { color: var(--muted); font-size: .69rem; font-weight: 780; letter-spacing: .055em; text-transform: uppercase; }
+.metadata-grid dd, .coverage-list dd { margin: .2rem 0 0; overflow-wrap: anywhere; font-weight: 650; }
+.hash { font-family: "Cascadia Mono", Consolas, monospace; font-size: .77rem; font-weight: 500 !important; }
+.summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0; border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; }
+.summary-item { min-width: 0; padding: .8rem .95rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.summary-item:nth-child(4n) { border-right: 0; }
+.summary-item:nth-last-child(-n+4) { border-bottom: 0; }
+.summary-item dt { color: var(--muted); font-size: .7rem; font-weight: 760; text-transform: uppercase; letter-spacing: .045em; }
+.summary-item dd { margin: .16rem 0 0; overflow-wrap: anywhere; font-size: 1.08rem; font-weight: 760; }
+.summary-overflow { margin: .7rem 0 0; color: var(--muted); font-size: .82rem; }
+.coverage-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin: 0; }
+.coverage-bullets { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+.coverage-bullets li + li { margin-top: .42rem; }
+.scope-note { margin: 1rem 0 0; padding: .75rem .9rem; color: #4b5d70; background: #edf5fb; border-left: 3px solid #4b91c5; border-radius: .25rem .55rem .55rem .25rem; font-size: .82rem; }
+.control-bar {
+  position: sticky; z-index: 20; top: .6rem; display: grid; grid-template-columns: minmax(220px, 1.6fr) repeat(3, minmax(130px, .6fr)) auto;
+  gap: .7rem; align-items: end; margin-top: 1.2rem; padding: .85rem; background: rgba(255,255,255,.94);
+  border: 1px solid var(--line); border-radius: .9rem; box-shadow: 0 10px 30px rgba(27, 53, 82, .12); backdrop-filter: blur(10px);
+}
+.control { min-width: 0; }
+.control label { display: block; margin: 0 0 .28rem .1rem; color: var(--muted); font-size: .68rem; font-weight: 780; text-transform: uppercase; letter-spacing: .05em; }
+.control input, .control select {
+  width: 100%; min-height: 2.5rem; padding: .55rem .7rem; color: var(--ink); background: white;
+  border: 1px solid var(--line-strong); border-radius: .55rem;
+}
+.control input::placeholder { color: #8c99aa; }
+.button-cluster { display: flex; gap: .45rem; align-items: center; }
+.action-button {
+  min-height: 2.5rem; padding: .52rem .75rem; color: #28435e; background: #f2f6f9; border: 1px solid var(--line-strong);
+  border-radius: .55rem; cursor: pointer; white-space: nowrap; font-size: .8rem; font-weight: 700;
+}
+.action-button:hover { background: #e7eff5; }
+.results-count { margin: .65rem .25rem 0; color: var(--muted); font-size: .82rem; }
+.finding-list { display: grid; gap: .65rem; }
+.finding-card { overflow: hidden; border: 1px solid var(--line); border-left: 4px solid var(--line-strong); border-radius: .75rem; background: white; }
+.finding-card.finding-fail { border-left-color: #ce4049; }
+.finding-card.finding-warn { border-left-color: #d49522; }
+.finding-card.finding-low { border-left-color: #6d8aa3; }
+.finding-card.finding-info { border-left-color: #438aba; }
+.finding-card summary { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: .9rem 1rem; cursor: pointer; list-style: none; }
+.finding-card summary::-webkit-details-marker { display: none; }
+.finding-card summary:hover { background: #f8fafc; }
+.finding-summary-copy { display: grid; min-width: 0; gap: .15rem; }
+.finding-kicker { color: var(--blue); font-size: .66rem; font-weight: 800; letter-spacing: .055em; text-transform: uppercase; }
+.finding-summary-copy strong { overflow-wrap: anywhere; font-size: .98rem; }
+.finding-location { color: var(--muted); font-size: .77rem; overflow-wrap: anywhere; }
+.finding-summary-meta { display: flex; flex: 0 0 auto; align-items: center; gap: .45rem; }
+.severity-badge, .count-badge { padding: .25rem .5rem; border-radius: 999px; font-size: .66rem; line-height: 1.2; font-weight: 820; letter-spacing: .035em; }
+.severity-fail { color: var(--red); background: var(--red-soft); }
+.severity-warn { color: var(--amber); background: var(--amber-soft); }
+.severity-low { color: #526d84; background: #eaf0f4; }
+.severity-info { color: var(--blue); background: var(--blue-soft); }
+.count-badge { color: #4f6074; background: #edf1f5; white-space: nowrap; }
+.disclosure-icon { width: .55rem; height: .55rem; border-right: 2px solid #718196; border-bottom: 2px solid #718196; transform: rotate(45deg) translate(-2px, 2px); transition: transform .18s ease; }
+.finding-card[open] .disclosure-icon { transform: rotate(225deg) translate(-1px, -1px); }
+.finding-body { padding: 0 1rem 1rem; border-top: 1px solid var(--line); background: #fbfcfe; }
+.finding-description { margin: .9rem 0; }
+.finding-facts { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0 0 .9rem; }
+.finding-facts > div { min-width: 120px; padding: .48rem .65rem; background: white; border: 1px solid var(--line); border-radius: .45rem; }
+.finding-facts dt { color: var(--muted); font-size: .64rem; font-weight: 780; text-transform: uppercase; letter-spacing: .045em; }
+.finding-facts dd { margin: .08rem 0 0; overflow-wrap: anywhere; font-size: .8rem; font-weight: 650; }
+.sample-table-wrap, .country-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: .6rem; background: white; }
+table { width: 100%; border-collapse: collapse; }
+caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+th { color: #52657a; background: #eef3f7; font-size: .68rem; letter-spacing: .04em; text-align: left; text-transform: uppercase; }
+th, td { padding: .55rem .65rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:last-child td { border-bottom: 0; }
+td { max-width: 320px; overflow-wrap: anywhere; font-size: .76rem; }
+.value-cell { font-family: "Cascadia Mono", Consolas, monospace; font-size: .71rem; }
+.omitted-note { margin: .8rem 0 0; color: var(--muted); font-size: .78rem; }
+.empty-state { display: grid; justify-items: center; gap: .2rem; padding: 2.2rem 1rem; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: .75rem; text-align: center; }
+.empty-state strong { color: var(--ink); }
+.empty-inline, .filtered-empty { margin: 0; padding: .85rem; color: var(--muted); background: var(--surface-soft); border-radius: .6rem; }
+.page-footer { padding: 1.4rem 0 2rem; color: #6d7b8d; font-size: .75rem; text-align: center; }
+[hidden] { display: none !important; }
+noscript { display: block; margin: 1rem 0; padding: .8rem; color: var(--amber); background: var(--amber-soft); border-radius: .6rem; }
+@media (max-width: 1120px) {
+  .metric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .control-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .control-search { grid-column: span 2; }
+}
+@media (max-width: 720px) {
+  .header-inner, .page-shell { width: min(100% - 1.25rem, 1460px); }
+  .header-inner { padding-top: 1.15rem; }
+  .hero { grid-template-columns: 1fr; gap: 1rem; margin-top: 2rem; }
+  .hero-status { justify-self: start; }
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .report-section { padding: 1rem; }
+  .metadata-grid, .coverage-list, .summary-grid { grid-template-columns: 1fr; }
+  .summary-item, .summary-item:nth-child(4n), .summary-item:nth-last-child(-n+4) { border-right: 0; border-bottom: 1px solid var(--line); }
+  .summary-item:last-child { border-bottom: 0; }
+  .control-bar { position: static; grid-template-columns: 1fr 1fr; }
+  .control-search { grid-column: 1 / -1; }
+  .button-cluster { grid-column: 1 / -1; }
+  .finding-card summary { align-items: flex-start; }
+  .finding-summary-meta { flex-wrap: wrap; justify-content: flex-end; }
+  .finding-location { max-width: 55vw; }
+}
+@media (max-width: 460px) {
+  .topline { align-items: flex-start; }
+  .metric-grid, .control-bar { grid-template-columns: 1fr; }
+  .control-search, .button-cluster { grid-column: auto; }
+  .finding-card summary { display: grid; }
+  .finding-summary-meta { justify-content: flex-start; }
+  .finding-location { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+@media print {
+  body { background: white; }
+  .site-header { color: var(--ink); background: white; }
+  .hero-description, .hero-kicker { color: var(--muted); }
+  .control-bar, .back-link, .page-footer { display: none !important; }
+  .page-shell { width: 100%; margin-top: 0; }
+  .metric-card, .report-section { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to report</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="topline">
+        <a class="brand" href="../index.html"><span class="brand-mark">PI</span><span>POPS Integrity</span></a>
+        <a class="back-link" href="../index.html">← Global overview</a>
+      </div>
+      <div class="hero">
+        <div><p class="hero-kicker">Country assessment</p><h1>Belgium</h1>
+          <p class="hero-description">A grouped comparison of the returned workbook against its original, with KPI input changes kept distinct from protected-content deviations.</p></div>
+        <div class="hero-status" aria-label="Overall status"><span class="status-badge status-fail"><span class="status-dot" aria-hidden="true"></span>FAIL</span></div>
+      </div>
+    </div>
+  </header>
+  <main class="page-shell" id="main-content">
+    <section class="metric-grid" aria-label="Headline results"><article class="metric-card metric-fail"><span class="metric-label">Overall</span><strong class="metric-value">FAIL</strong><span class="metric-note">Submission assessment</span></article><article class="metric-card metric-fail"><span class="metric-label">Integrity</span><strong class="metric-value">FAIL</strong><span class="metric-note">Protected workbook content</span></article><article class="metric-card metric-fail"><span class="metric-label">KPI input</span><strong class="metric-value">INVALID</strong><span class="metric-note">1 invalid occurrence(s)</span></article><article class="metric-card metric-fail"><span class="metric-label">Protected deviations</span><strong class="metric-value">304</strong><span class="metric-note">5 grouped findings</span></article><article class="metric-card metric-pass"><span class="metric-label">Impact indicators</span><strong class="metric-value">0</strong><span class="metric-note">0 grouped symptoms</span></article><article class="metric-card metric-info"><span class="metric-label">Valid changes</span><strong class="metric-value">0</strong><span class="metric-note">0 grouped input changes</span></article></section>
+
+    <section class="report-section" id="workbook-context">
+      <div class="section-heading"><div><p class="section-eyebrow">Detection context</p><h2>Workbooks and KPI table</h2>
+        <p>The detected KPI sheet and header anchor the authorized-input comparison; hashes identify the exact files used.</p></div></div>
+      <dl class="metadata-grid"><div><dt>Detected KPI sheet</dt><dd class="">KPI Data</dd></div><div><dt>KPI header row</dt><dd class="">4</dd></div><div><dt>Original workbook</dt><dd class="">C:\Users\adnan\Documents\ChatGPT\POPS_AD3\demo\originals\Belgium.xlsx</dd></div><div><dt>Returned workbook</dt><dd class="">C:\Users\adnan\Documents\ChatGPT\POPS_AD3\demo\returned\Belgium.xlsx</dd></div><div><dt>Original SHA-256</dt><dd class="hash">d5873e3c4312d42156d1b230f21a6e3b39bd6f5270b7666e7befa4402dd018a3</dd></div><div><dt>Returned SHA-256</dt><dd class="hash">1330af74f3f189f4618532c2516132a1da4fd9cfe85b1564b89867ff52381d8d</dd></div></dl>
+    </section>
+
+    <section class="report-section" id="summary-counts">
+      <div class="section-heading"><div><p class="section-eyebrow">Run summary</p><h2>Summary counts</h2>
+        <p>Compact metrics emitted by the checker. Detailed occurrences remain consolidated below.</p></div></div>
+      <dl class="summary-grid"><div class="summary-item"><dt>Finding Groups</dt><dd>6</dd></div><div class="summary-item"><dt>Primary Deviations</dt><dd>304</dd></div><div class="summary-item"><dt>Invalid Inputs</dt><dd>1</dd></div><div class="summary-item"><dt>Valid Changes</dt><dd>0</dd></div><div class="summary-item"><dt>Symptoms</dt><dd>0</dd></div><div class="summary-item"><dt>Workbook Structure</dt><dd>2</dd></div><div class="summary-item"><dt>Invalid Input</dt><dd>1</dd></div><div class="summary-item"><dt>Protected Content</dt><dd>302</dd></div></dl>
+    </section>
+
+    <section class="report-section" id="coverage">
+      <div class="section-heading"><div><p class="section-eyebrow">Interpretation</p><h2>Coverage notes</h2>
+        <p>Scope, limitations, and observations that affect how this result should be read.</p></div></div>
+      <ul class="coverage-bullets"><li>Compared worksheet inventory/order/visibility, populated cell values and formulas, KPI row/header structure, merged ranges, data validation, Excel tables, user-defined names, and external workbook-link targets.</li><li>Formula cached results, calculation chains, visual formatting, charts, shapes/images, comments, conditional formatting, print/view state, Pivot internals, Power Query, and data-model internals are outside V1 scope.</li><li>KPI completeness is not scored in V1 because mandatory versus optional inputs have not been defined.</li><li>Authorized input detection is based on the original KPI table: period-like headers plus an unchanged KPI identity at the same row.</li></ul>
+      <p class="scope-note"><strong>Scope reminder:</strong> a clean status means no deviations were found within the checks performed; it does not make claims about unsupported workbook features.</p>
+    </section>
+
+    <section aria-label="Finding filters">
+      <div class="control-bar">
+        <div class="control control-search"><label for="finding-search">Search groups</label><input id="finding-search" type="search" placeholder="KPI, cell, sheet, code, period…" autocomplete="off"></div>
+        <div class="control"><label for="kind-filter">Section</label><select id="kind-filter"><option value="">All sections</option><option value="primary">Template deviations</option><option value="invalid">Invalid KPI input</option><option value="symptom">Impact indicators</option><option value="valid">Valid changes</option></select></div>
+        <div class="control"><label for="severity-filter">Severity</label><select id="severity-filter"><option value="">All severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option></select></div>
+        <div class="control"><label for="category-filter">Category</label><select id="category-filter"><option value="">All categories</option><option value="invalid_input">invalid_input</option><option value="protected_content">protected_content</option><option value="workbook_structure">workbook_structure</option></select></div>
+        <div class="button-cluster"><button class="action-button" id="clear-filters" type="button">Clear</button><button class="action-button" id="expand-visible" type="button">Expand</button><button class="action-button" id="collapse-all" type="button">Collapse</button></div>
+      </div>
+      <p class="results-count" id="filter-results" role="status" aria-live="polite">6 groups shown</p>
+      <noscript>Filtering and expand/collapse shortcuts require JavaScript. Every finding remains available in the sections below.</noscript>
+    </section>
+
+    
+<section class="report-section finding-section" id="template-deviations" data-finding-section>
+  <div class="section-heading">
+    <div><p class="section-eyebrow">5 grouped items · 304 occurrences</p>
+      <h2>Template integrity deviations</h2><p>Workbook structure, protected content, and dependency changes. Related cells are consolidated by type and location.</p></div>
+  </div>
+  <div class="finding-list">
+<details class="finding-card finding-fail"
+         data-finding-card
+         data-kind="primary"
+         data-severity="critical"
+         data-category="workbook_structure"
+         data-search="workbook_structure kpi_sequence_changed kpi row sequence changed critical kpi data not available 1 findings without cell coordinates on kpi data. workbook_structure kpi_sequence_changed kpi row sequence changed critical kpi data  — — 3 kpi row(s); first: rev_001, vol_002, mix_003 3 kpi row(s); first: rev_001, vol_999, mix_003   missing identifiers: vol_002. unexpected identifiers: vol_999.">
+  <summary>
+    <span class="finding-summary-copy">
+      <span class="finding-kicker">workbook_structure <span aria-hidden="true">·</span> kpi_sequence_changed</span>
+      <strong>KPI row sequence changed</strong>
+      <span class="finding-location">KPI Data <span aria-hidden="true">/</span> Not available</span>
+    </span>
+    <span class="finding-summary-meta">
+      <span class="severity-badge severity-fail">CRITICAL</span>
+      <span class="count-badge">1 occurrence</span>
+      <span class="disclosure-icon" aria-hidden="true"></span>
+    </span>
+  </summary>
+  <div class="finding-body">
+    <p class="finding-description">1 findings without cell coordinates on KPI Data.</p>
+    <dl class="finding-facts">
+      <div><dt>Sheet</dt><dd>KPI Data</dd></div>
+      <div><dt>Range</dt><dd>Not available</dd></div>
+      <div><dt>Grouped count</dt><dd>1</dd></div>
+    </dl>
+    <div class="sample-table-wrap"><table class="sample-table"><caption>Representative cell-level evidence</caption><thead><tr><th scope="col">Cell</th><th scope="col">KPI</th><th scope="col">Period</th><th scope="col">Expected</th><th scope="col">Returned</th><th scope="col">Detail</th></tr></thead><tbody><tr><td class=""></td><td class=""></td><td class=""></td><td class="value-cell">3 KPI row(s); first: REV_001, VOL_002, MIX_003</td><td class="value-cell">3 KPI row(s); first: REV_001, VOL_999, MIX_003</td><td class="">Missing identifiers: VOL_002. Unexpected identifiers: VOL_999.</td></tr></tbody></table></div>
+    
+  </div>
+</details>
+<details class="finding-card finding-fail"
+         data-finding-card
+         data-kind="primary"
+         data-severity="high"
+         data-category="protected_content"
+         data-search="protected_content formula_changed protected formula changed high calculation b2:b301 300 findings in b2:b301 on calculation. protected_content formula_changed protected formula changed high calculation b2 2 2 =&#x27;kpi data&#x27;!e5*2 =&#x27;kpi data&#x27;!e5*3   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b3 3 2 =&#x27;kpi data&#x27;!e5*3 =&#x27;kpi data&#x27;!e5*4   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b4 4 2 =&#x27;kpi data&#x27;!e5*4 =&#x27;kpi data&#x27;!e5*5   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b5 5 2 =&#x27;kpi data&#x27;!e5*5 =&#x27;kpi data&#x27;!e5*6   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b6 6 2 =&#x27;kpi data&#x27;!e5*6 =&#x27;kpi data&#x27;!e5*7   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b7 7 2 =&#x27;kpi data&#x27;!e5*7 =&#x27;kpi data&#x27;!e5*8   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b8 8 2 =&#x27;kpi data&#x27;!e5*8 =&#x27;kpi data&#x27;!e5*9   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b9 9 2 =&#x27;kpi data&#x27;!e5*9 =&#x27;kpi data&#x27;!e5*10   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b10 10 2 =&#x27;kpi data&#x27;!e5*10 =&#x27;kpi data&#x27;!e5*11   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b11 11 2 =&#x27;kpi data&#x27;!e5*11 =&#x27;kpi data&#x27;!e5*12   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b12 12 2 =&#x27;kpi data&#x27;!e5*12 =&#x27;kpi data&#x27;!e5*13   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b13 13 2 =&#x27;kpi data&#x27;!e5*13 =&#x27;kpi data&#x27;!e5*14   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b14 14 2 =&#x27;kpi data&#x27;!e5*14 =&#x27;kpi data&#x27;!e5*15   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b15 15 2 =&#x27;kpi data&#x27;!e5*15 =&#x27;kpi data&#x27;!e5*16   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b16 16 2 =&#x27;kpi data&#x27;!e5*16 =&#x27;kpi data&#x27;!e5*17   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b17 17 2 =&#x27;kpi data&#x27;!e5*17 =&#x27;kpi data&#x27;!e5*18   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b18 18 2 =&#x27;kpi data&#x27;!e5*18 =&#x27;kpi data&#x27;!e5*19   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b19 19 2 =&#x27;kpi data&#x27;!e5*19 =&#x27;kpi data&#x27;!e5*20   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b20 20 2 =&#x27;kpi data&#x27;!e5*20 =&#x27;kpi data&#x27;!e5*21   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b21 21 2 =&#x27;kpi data&#x27;!e5*21 =&#x27;kpi data&#x27;!e5*22   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b22 22 2 =&#x27;kpi data&#x27;!e5*22 =&#x27;kpi data&#x27;!e5*23   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b23 23 2 =&#x27;kpi data&#x27;!e5*23 =&#x27;kpi data&#x27;!e5*24   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b24 24 2 =&#x27;kpi data&#x27;!e5*24 =&#x27;kpi data&#x27;!e5*25   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b25 25 2 =&#x27;kpi data&#x27;!e5*25 =&#x27;kpi data&#x27;!e5*26   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b26 26 2 =&#x27;kpi data&#x27;!e5*26 =&#x27;kpi data&#x27;!e5*27   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b27 27 2 =&#x27;kpi data&#x27;!e5*27 =&#x27;kpi data&#x27;!e5*28   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b28 28 2 =&#x27;kpi data&#x27;!e5*28 =&#x27;kpi data&#x27;!e5*29   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b29 29 2 =&#x27;kpi data&#x27;!e5*29 =&#x27;kpi data&#x27;!e5*30   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b30 30 2 =&#x27;kpi data&#x27;!e5*30 =&#x27;kpi data&#x27;!e5*31   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b31 31 2 =&#x27;kpi data&#x27;!e5*31 =&#x27;kpi data&#x27;!e5*32   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b32 32 2 =&#x27;kpi data&#x27;!e5*32 =&#x27;kpi data&#x27;!e5*33   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b33 33 2 =&#x27;kpi data&#x27;!e5*33 =&#x27;kpi data&#x27;!e5*34   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b34 34 2 =&#x27;kpi data&#x27;!e5*34 =&#x27;kpi data&#x27;!e5*35   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b35 35 2 =&#x27;kpi data&#x27;!e5*35 =&#x27;kpi data&#x27;!e5*36   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b36 36 2 =&#x27;kpi data&#x27;!e5*36 =&#x27;kpi data&#x27;!e5*37   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b37 37 2 =&#x27;kpi data&#x27;!e5*37 =&#x27;kpi data&#x27;!e5*38   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b38 38 2 =&#x27;kpi data&#x27;!e5*38 =&#x27;kpi data&#x27;!e5*39   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b39 39 2 =&#x27;kpi data&#x27;!e5*39 =&#x27;kpi data&#x27;!e5*40   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b40 40 2 =&#x27;kpi data&#x27;!e5*40 =&#x27;kpi data&#x27;!e5*41   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b41 41 2 =&#x27;kpi data&#x27;!e5*41 =&#x27;kpi data&#x27;!e5*42   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b42 42 2 =&#x27;kpi data&#x27;!e5*42 =&#x27;kpi data&#x27;!e5*43   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b43 43 2 =&#x27;kpi data&#x27;!e5*43 =&#x27;kpi data&#x27;!e5*44   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b44 44 2 =&#x27;kpi data&#x27;!e5*44 =&#x27;kpi data&#x27;!e5*45   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b45 45 2 =&#x27;kpi data&#x27;!e5*45 =&#x27;kpi data&#x27;!e5*46   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b46 46 2 =&#x27;kpi data&#x27;!e5*46 =&#x27;kpi data&#x27;!e5*47   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b47 47 2 =&#x27;kpi data&#x27;!e5*47 =&#x27;kpi data&#x27;!e5*48   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b48 48 2 =&#x27;kpi data&#x27;!e5*48 =&#x27;kpi data&#x27;!e5*49   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b49 49 2 =&#x27;kpi data&#x27;!e5*49 =&#x27;kpi data&#x27;!e5*50   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b50 50 2 =&#x27;kpi data&#x27;!e5*50 =&#x27;kpi data&#x27;!e5*51   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b51 51 2 =&#x27;kpi data&#x27;!e5*51 =&#x27;kpi data&#x27;!e5*52   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b52 52 2 =&#x27;kpi data&#x27;!e5*52 =&#x27;kpi data&#x27;!e5*53   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b53 53 2 =&#x27;kpi data&#x27;!e5*53 =&#x27;kpi data&#x27;!e5*54   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b54 54 2 =&#x27;kpi data&#x27;!e5*54 =&#x27;kpi data&#x27;!e5*55   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b55 55 2 =&#x27;kpi data&#x27;!e5*55 =&#x27;kpi data&#x27;!e5*56   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b56 56 2 =&#x27;kpi data&#x27;!e5*56 =&#x27;kpi data&#x27;!e5*57   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b57 57 2 =&#x27;kpi data&#x27;!e5*57 =&#x27;kpi data&#x27;!e5*58   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b58 58 2 =&#x27;kpi data&#x27;!e5*58 =&#x27;kpi data&#x27;!e5*59   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b59 59 2 =&#x27;kpi data&#x27;!e5*59 =&#x27;kpi data&#x27;!e5*60   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b60 60 2 =&#x27;kpi data&#x27;!e5*60 =&#x27;kpi data&#x27;!e5*61   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b61 61 2 =&#x27;kpi data&#x27;!e5*61 =&#x27;kpi data&#x27;!e5*62   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b62 62 2 =&#x27;kpi data&#x27;!e5*62 =&#x27;kpi data&#x27;!e5*63   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b63 63 2 =&#x27;kpi data&#x27;!e5*63 =&#x27;kpi data&#x27;!e5*64   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b64 64 2 =&#x27;kpi data&#x27;!e5*64 =&#x27;kpi data&#x27;!e5*65   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b65 65 2 =&#x27;kpi data&#x27;!e5*65 =&#x27;kpi data&#x27;!e5*66   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b66 66 2 =&#x27;kpi data&#x27;!e5*66 =&#x27;kpi data&#x27;!e5*67   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b67 67 2 =&#x27;kpi data&#x27;!e5*67 =&#x27;kpi data&#x27;!e5*68   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b68 68 2 =&#x27;kpi data&#x27;!e5*68 =&#x27;kpi data&#x27;!e5*69   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b69 69 2 =&#x27;kpi data&#x27;!e5*69 =&#x27;kpi data&#x27;!e5*70   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b70 70 2 =&#x27;kpi data&#x27;!e5*70 =&#x27;kpi data&#x27;!e5*71   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b71 71 2 =&#x27;kpi data&#x27;!e5*71 =&#x27;kpi data&#x27;!e5*72   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b72 72 2 =&#x27;kpi data&#x27;!e5*72 =&#x27;kpi data&#x27;!e5*73   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b73 73 2 =&#x27;kpi data&#x27;!e5*73 =&#x27;kpi data&#x27;!e5*74   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b74 74 2 =&#x27;kpi data&#x27;!e5*74 =&#x27;kpi data&#x27;!e5*75   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b75 75 2 =&#x27;kpi data&#x27;!e5*75 =&#x27;kpi data&#x27;!e5*76   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b76 76 2 =&#x27;kpi data&#x27;!e5*76 =&#x27;kpi data&#x27;!e5*77   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b77 77 2 =&#x27;kpi data&#x27;!e5*77 =&#x27;kpi data&#x27;!e5*78   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b78 78 2 =&#x27;kpi data&#x27;!e5*78 =&#x27;kpi data&#x27;!e5*79   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b79 79 2 =&#x27;kpi data&#x27;!e5*79 =&#x27;kpi data&#x27;!e5*80   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b80 80 2 =&#x27;kpi data&#x27;!e5*80 =&#x27;kpi data&#x27;!e5*81   this coordinate is not authorized for modification, or its original value was not an editable placeholder. protected_content formula_changed protected formula changed high calculation b81 81 2 =&#x27;kpi data&#x27;!e5*81 =&#x27;kpi data&#x27;!e5*82   this coordinate is not authorized for modification, or its original value was not an editable placeholder.">
+  <summary>
+    <span class="finding-summary-copy">
+      <span class="finding-kicker">protected_content <span aria-hidden="true">·</span> formula_changed</span>
+      <strong>Protected formula changed</strong>
+      <span class="finding-location">Calculation <span aria-hidden="true">/</span> B2:B301</span>
+    </span>
+    <span class="finding-summary-meta">
+      <span class="severity-badge severity-fail">HIGH</span>
+      <span class="count-badge">300 occurrences</span>
+      <span class="disclosure-icon" aria-hidden="true"></span>
+    </span>
+  </summary>
+  <div class="finding-body">
+    <p class="finding-description">300 findings in B2:B301 on Calculation.</p>
+    <dl class="finding-facts">
+      <div><dt>Sheet</dt><dd>Calculation</dd></div>
+      <div><dt>Range</dt><dd>B2:B301</dd></div>
+      <div><dt>Grouped count</dt><dd>300</dd></div>
+    </dl>
+    <div class="sample-table-wrap"><table class="sample-table"><caption>Representative cell-level evidence</caption><thead><tr><th scope="col">Cell</th><th scope="col">KPI</th><th scope="col">Period</th><th scope="col">Expected</th><th scope="col">Returned</th><th scope="col">Detail</th></tr></thead><tbody><tr><td class="">B2</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*2</td><td class="value-cell">='KPI Data'!E5*3</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B3</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*3</td><td class="value-cell">='KPI Data'!E5*4</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B4</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*4</td><td class="value-cell">='KPI Data'!E5*5</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B5</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*5</td><td class="value-cell">='KPI Data'!E5*6</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B6</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*6</td><td class="value-cell">='KPI Data'!E5*7</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B7</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*7</td><td class="value-cell">='KPI Data'!E5*8</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B8</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*8</td><td class="value-cell">='KPI Data'!E5*9</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B9</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*9</td><td class="value-cell">='KPI Data'!E5*10</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B10</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*10</td><td class="value-cell">='KPI Data'!E5*11</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B11</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*11</td><td class="value-cell">='KPI Data'!E5*12</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B12</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*12</td><td class="value-cell">='KPI Data'!E5*13</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B13</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*13</td><td class="value-cell">='KPI Data'!E5*14</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B14</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*14</td><td class="value-cell">='KPI Data'!E5*15</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B15</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*15</td><td class="value-cell">='KPI Data'!E5*16</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B16</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*16</td><td class="value-cell">='KPI Data'!E5*17</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B17</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*17</td><td class="value-cell">='KPI Data'!E5*18</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B18</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*18</td><td class="value-cell">='KPI Data'!E5*19</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B19</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*19</td><td class="value-cell">='KPI Data'!E5*20</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B20</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*20</td><td class="value-cell">='KPI Data'!E5*21</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B21</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*21</td><td class="value-cell">='KPI Data'!E5*22</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B22</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*22</td><td class="value-cell">='KPI Data'!E5*23</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B23</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*23</td><td class="value-cell">='KPI Data'!E5*24</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B24</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*24</td><td class="value-cell">='KPI Data'!E5*25</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B25</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*25</td><td class="value-cell">='KPI Data'!E5*26</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B26</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*26</td><td class="value-cell">='KPI Data'!E5*27</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B27</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*27</td><td class="value-cell">='KPI Data'!E5*28</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B28</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*28</td><td class="value-cell">='KPI Data'!E5*29</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B29</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*29</td><td class="value-cell">='KPI Data'!E5*30</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B30</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*30</td><td class="value-cell">='KPI Data'!E5*31</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B31</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*31</td><td class="value-cell">='KPI Data'!E5*32</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B32</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*32</td><td class="value-cell">='KPI Data'!E5*33</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B33</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*33</td><td class="value-cell">='KPI Data'!E5*34</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B34</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*34</td><td class="value-cell">='KPI Data'!E5*35</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B35</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*35</td><td class="value-cell">='KPI Data'!E5*36</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B36</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*36</td><td class="value-cell">='KPI Data'!E5*37</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B37</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*37</td><td class="value-cell">='KPI Data'!E5*38</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B38</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*38</td><td class="value-cell">='KPI Data'!E5*39</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B39</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*39</td><td class="value-cell">='KPI Data'!E5*40</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B40</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*40</td><td class="value-cell">='KPI Data'!E5*41</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B41</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*41</td><td class="value-cell">='KPI Data'!E5*42</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B42</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*42</td><td class="value-cell">='KPI Data'!E5*43</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B43</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*43</td><td class="value-cell">='KPI Data'!E5*44</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B44</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*44</td><td class="value-cell">='KPI Data'!E5*45</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B45</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*45</td><td class="value-cell">='KPI Data'!E5*46</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B46</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*46</td><td class="value-cell">='KPI Data'!E5*47</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B47</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*47</td><td class="value-cell">='KPI Data'!E5*48</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B48</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*48</td><td class="value-cell">='KPI Data'!E5*49</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B49</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*49</td><td class="value-cell">='KPI Data'!E5*50</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B50</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*50</td><td class="value-cell">='KPI Data'!E5*51</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B51</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*51</td><td class="value-cell">='KPI Data'!E5*52</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B52</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*52</td><td class="value-cell">='KPI Data'!E5*53</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B53</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*53</td><td class="value-cell">='KPI Data'!E5*54</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B54</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*54</td><td class="value-cell">='KPI Data'!E5*55</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B55</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*55</td><td class="value-cell">='KPI Data'!E5*56</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B56</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*56</td><td class="value-cell">='KPI Data'!E5*57</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B57</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*57</td><td class="value-cell">='KPI Data'!E5*58</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B58</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*58</td><td class="value-cell">='KPI Data'!E5*59</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B59</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*59</td><td class="value-cell">='KPI Data'!E5*60</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B60</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*60</td><td class="value-cell">='KPI Data'!E5*61</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B61</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*61</td><td class="value-cell">='KPI Data'!E5*62</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B62</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*62</td><td class="value-cell">='KPI Data'!E5*63</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B63</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*63</td><td class="value-cell">='KPI Data'!E5*64</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B64</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*64</td><td class="value-cell">='KPI Data'!E5*65</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B65</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*65</td><td class="value-cell">='KPI Data'!E5*66</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B66</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*66</td><td class="value-cell">='KPI Data'!E5*67</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B67</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*67</td><td class="value-cell">='KPI Data'!E5*68</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B68</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*68</td><td class="value-cell">='KPI Data'!E5*69</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B69</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*69</td><td class="value-cell">='KPI Data'!E5*70</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B70</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*70</td><td class="value-cell">='KPI Data'!E5*71</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B71</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*71</td><td class="value-cell">='KPI Data'!E5*72</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B72</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*72</td><td class="value-cell">='KPI Data'!E5*73</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B73</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*73</td><td class="value-cell">='KPI Data'!E5*74</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B74</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*74</td><td class="value-cell">='KPI Data'!E5*75</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B75</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*75</td><td class="value-cell">='KPI Data'!E5*76</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B76</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*76</td><td class="value-cell">='KPI Data'!E5*77</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B77</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*77</td><td class="value-cell">='KPI Data'!E5*78</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B78</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*78</td><td class="value-cell">='KPI Data'!E5*79</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B79</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*79</td><td class="value-cell">='KPI Data'!E5*80</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B80</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*80</td><td class="value-cell">='KPI Data'!E5*81</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr><tr><td class="">B81</td><td class=""></td><td class=""></td><td class="value-cell">='KPI Data'!E5*81</td><td class="value-cell">='KPI Data'!E5*82</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr></tbody></table></div>
+    <p class="omitted-note"><strong>220</strong> additional occurrence(s) are represented by this group but not repeated here.</p>
+  </div>
+</details>
+<details class="finding-card finding-fail"
+         data-finding-card
+         data-kind="primary"
+         data-severity="high"
+         data-category="protected_content"
+         data-search="protected_content kpi_identifier_changed kpi identifier or row structure changed high kpi data a6 1 findings in a6 on kpi data. protected_content kpi_identifier_changed kpi identifier or row structure changed high kpi data a6 6 1 vol_002 vol_999 vol_002  this coordinate is not authorized for modification, or its original value was not an editable placeholder.">
+  <summary>
+    <span class="finding-summary-copy">
+      <span class="finding-kicker">protected_content <span aria-hidden="true">·</span> kpi_identifier_changed</span>
+      <strong>KPI identifier or row structure changed</strong>
+      <span class="finding-location">KPI Data <span aria-hidden="true">/</span> A6</span>
+    </span>
+    <span class="finding-summary-meta">
+      <span class="severity-badge severity-fail">HIGH</span>
+      <span class="count-badge">1 occurrence</span>
+      <span class="disclosure-icon" aria-hidden="true"></span>
+    </span>
+  </summary>
+  <div class="finding-body">
+    <p class="finding-description">1 findings in A6 on KPI Data.</p>
+    <dl class="finding-facts">
+      <div><dt>Sheet</dt><dd>KPI Data</dd></div>
+      <div><dt>Range</dt><dd>A6</dd></div>
+      <div><dt>Grouped count</dt><dd>1</dd></div>
+    </dl>
+    <div class="sample-table-wrap"><table class="sample-table"><caption>Representative cell-level evidence</caption><thead><tr><th scope="col">Cell</th><th scope="col">KPI</th><th scope="col">Period</th><th scope="col">Expected</th><th scope="col">Returned</th><th scope="col">Detail</th></tr></thead><tbody><tr><td class="">A6</td><td class="">VOL_002</td><td class=""></td><td class="value-cell">VOL_002</td><td class="value-cell">VOL_999</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr></tbody></table></div>
+    
+  </div>
+</details>
+<details class="finding-card finding-fail"
+         data-finding-card
+         data-kind="primary"
+         data-severity="high"
+         data-category="workbook_structure"
+         data-search="workbook_structure sheet_added unexpected worksheet was added high unexpected notes not available 1 findings without cell coordinates on unexpected notes. workbook_structure sheet_added unexpected worksheet was added high unexpected notes  — — (absent) unexpected notes   cell-level additions for this unexpected worksheet are suppressed.">
+  <summary>
+    <span class="finding-summary-copy">
+      <span class="finding-kicker">workbook_structure <span aria-hidden="true">·</span> sheet_added</span>
+      <strong>Unexpected worksheet was added</strong>
+      <span class="finding-location">Unexpected notes <span aria-hidden="true">/</span> Not available</span>
+    </span>
+    <span class="finding-summary-meta">
+      <span class="severity-badge severity-fail">HIGH</span>
+      <span class="count-badge">1 occurrence</span>
+      <span class="disclosure-icon" aria-hidden="true"></span>
+    </span>
+  </summary>
+  <div class="finding-body">
+    <p class="finding-description">1 findings without cell coordinates on Unexpected notes.</p>
+    <dl class="finding-facts">
+      <div><dt>Sheet</dt><dd>Unexpected notes</dd></div>
+      <div><dt>Range</dt><dd>Not available</dd></div>
+      <div><dt>Grouped count</dt><dd>1</dd></div>
+    </dl>
+    <div class="sample-table-wrap"><table class="sample-table"><caption>Representative cell-level evidence</caption><thead><tr><th scope="col">Cell</th><th scope="col">KPI</th><th scope="col">Period</th><th scope="col">Expected</th><th scope="col">Returned</th><th scope="col">Detail</th></tr></thead><tbody><tr><td class=""></td><td class=""></td><td class=""></td><td class="value-cell">(absent)</td><td class="value-cell">Unexpected notes</td><td class="">Cell-level additions for this unexpected worksheet are suppressed.</td></tr></tbody></table></div>
+    
+  </div>
+</details>
+<details class="finding-card finding-warn"
+         data-finding-card
+         data-kind="primary"
+         data-severity="medium"
+         data-category="protected_content"
+         data-search="protected_content protected_value_changed protected value changed medium kpi data h5 1 findings in h5 on kpi data. protected_content protected_value_changed protected value changed medium kpi data h5 5 8 100 999 rev_001 budget
+2027 this coordinate is not authorized for modification, or its original value was not an editable placeholder.">
+  <summary>
+    <span class="finding-summary-copy">
+      <span class="finding-kicker">protected_content <span aria-hidden="true">·</span> protected_value_changed</span>
+      <strong>Protected value changed</strong>
+      <span class="finding-location">KPI Data <span aria-hidden="true">/</span> H5</span>
+    </span>
+    <span class="finding-summary-meta">
+      <span class="severity-badge severity-warn">MEDIUM</span>
+      <span class="count-badge">1 occurrence</span>
+      <span class="disclosure-icon" aria-hidden="true"></span>
+    </span>
+  </summary>
+  <div class="finding-body">
+    <p class="finding-description">1 findings in H5 on KPI Data.</p>
+    <dl class="finding-facts">
+      <div><dt>Sheet</dt><dd>KPI Data</dd></div>
+      <div><dt>Range</dt><dd>H5</dd></div>
+      <div><dt>Grouped count</dt><dd>1</dd></div>
+    </dl>
+    <div class="sample-table-wrap"><table class="sample-table"><caption>Representative cell-level evidence</caption><thead><tr><th scope="col">Cell</th><th scope="col">KPI</th><th scope="col">Period</th><th scope="col">Expected</th><th scope="col">Returned</th><th scope="col">Detail</th></tr></thead><tbody><tr><td class="">H5</td><td class="">REV_001</td><td class="">BUDGET
+2027</td><td class="value-cell">100</td><td class="value-cell">999</td><td class="">This coordinate is not authorized for modification, or its original value was not an editable placeholder.</td></tr></tbody></table></div>
+    
+  </div>
+</details><p class="filtered-empty" hidden>No groups match the current filters.</p></div>
+</section>
+    
+<section class="report-section finding-section" id="invalid-inputs" data-finding-section>
+  <div class="section-heading">
+    <div><p class="section-eyebrow">1 grouped item · 1 occurrence</p>
+      <h2>Invalid KPI input</h2><p>Changes made at editable KPI coordinates that are not accepted as country-supplied values, such as formulas or Excel errors.</p></div>
+  </div>
+  <div class="finding-list">
+<details class="finding-card finding-fail"
+         data-finding-card
+         data-kind="invalid"
+         data-severity="high"
+         data-category="invalid_input"
+         data-search="invalid_input invalid_kpi_formula formula entered in a kpi input cell high kpi data e5 1 findings in e5 on kpi data. invalid_input invalid_kpi_formula formula entered in a kpi input cell high kpi data e5 5 5 country-supplied value =40+2 rev_001 actual
+2025 the baseline was an editable placeholder, but formulas and excel errors are not accepted as country input.">
+  <summary>
+    <span class="finding-summary-copy">
+      <span class="finding-kicker">invalid_input <span aria-hidden="true">·</span> invalid_kpi_formula</span>
+      <strong>Formula entered in a KPI input cell</strong>
+      <span class="finding-location">KPI Data <span aria-hidden="true">/</span> E5</span>
+    </span>
+    <span class="finding-summary-meta">
+      <span class="severity-badge severity-fail">HIGH</span>
+      <span class="count-badge">1 occurrence</span>
+      <span class="disclosure-icon" aria-hidden="true"></span>
+    </span>
+  </summary>
+  <div class="finding-body">
+    <p class="finding-description">1 findings in E5 on KPI Data.</p>
+    <dl class="finding-facts">
+      <div><dt>Sheet</dt><dd>KPI Data</dd></div>
+      <div><dt>Range</dt><dd>E5</dd></div>
+      <div><dt>Grouped count</dt><dd>1</dd></div>
+    </dl>
+    <div class="sample-table-wrap"><table class="sample-table"><caption>Representative cell-level evidence</caption><thead><tr><th scope="col">Cell</th><th scope="col">KPI</th><th scope="col">Period</th><th scope="col">Expected</th><th scope="col">Returned</th><th scope="col">Detail</th></tr></thead><tbody><tr><td class="">E5</td><td class="">REV_001</td><td class="">Actual
+2025</td><td class="value-cell">Country-supplied value</td><td class="value-cell">=40+2</td><td class="">The baseline was an editable placeholder, but formulas and Excel errors are not accepted as country input.</td></tr></tbody></table></div>
+    
+  </div>
+</details><p class="filtered-empty" hidden>No groups match the current filters.</p></div>
+</section>
+    
+<section class="report-section finding-section" id="impact-indicators" data-finding-section>
+  <div class="section-heading">
+    <div><p class="section-eyebrow">0 grouped items · 0 occurrences</p>
+      <h2>Impact indicators</h2><p>Downstream or consequential observations retained as evidence without duplicating their likely primary finding.</p></div>
+  </div>
+  <div class="finding-list"><div class="empty-state"><strong>Nothing to show</strong><span>No groups were recorded in this section.</span></div></div>
+</section>
+    
+<section class="report-section finding-section" id="valid-input-changes" data-finding-section>
+  <div class="section-heading">
+    <div><p class="section-eyebrow">0 grouped items · 0 occurrences</p>
+      <h2>Valid KPI input changes</h2><p>Authorized value changes whose original cells contained an accepted blank, dash, zero, or zero-percent placeholder.</p></div>
+  </div>
+  <div class="finding-list"><div class="empty-state"><strong>Nothing to show</strong><span>No groups were recorded in this section.</span></div></div>
+</section>
+  </main>
+  <footer class="page-footer">POPS Integrity · Offline report · All workbook values are rendered as text</footer>
+  <script>
+(() => {
+  'use strict';
+  const cards = Array.from(document.querySelectorAll('[data-finding-card]'));
+  const search = document.getElementById('finding-search');
+  const severity = document.getElementById('severity-filter');
+  const category = document.getElementById('category-filter');
+  const kind = document.getElementById('kind-filter');
+  const result = document.getElementById('filter-results');
+
+  function normalize(value) {
+    return String(value || '').trim().toLocaleLowerCase();
+  }
+
+  function applyFilters() {
+    const query = normalize(search.value);
+    const severityValue = normalize(severity.value);
+    const categoryValue = normalize(category.value);
+    const kindValue = normalize(kind.value);
+    let shown = 0;
+    cards.forEach((card) => {
+      const matches = (!query || normalize(card.dataset.search).includes(query)) &&
+        (!severityValue || normalize(card.dataset.severity) === severityValue) &&
+        (!categoryValue || normalize(card.dataset.category) === categoryValue) &&
+        (!kindValue || normalize(card.dataset.kind) === kindValue);
+      card.hidden = !matches;
+      if (matches) shown += 1;
+    });
+    document.querySelectorAll('[data-finding-section]').forEach((section) => {
+      const sectionCards = Array.from(section.querySelectorAll('[data-finding-card]'));
+      const empty = section.querySelector('.filtered-empty');
+      if (empty) empty.hidden = !sectionCards.length || sectionCards.some((card) => !card.hidden);
+    });
+    result.textContent = `${shown.toLocaleString()} of ${cards.length.toLocaleString()} groups shown`;
+  }
+
+  [search, severity, category, kind].forEach((control) => {
+    control.addEventListener(control === search ? 'input' : 'change', applyFilters);
+  });
+  document.getElementById('clear-filters').addEventListener('click', () => {
+    search.value = '';
+    severity.value = '';
+    category.value = '';
+    kind.value = '';
+    applyFilters();
+    search.focus();
+  });
+  document.getElementById('expand-visible').addEventListener('click', () => {
+    cards.forEach((card) => { if (!card.hidden) card.open = true; });
+  });
+  document.getElementById('collapse-all').addEventListener('click', () => {
+    cards.forEach((card) => { card.open = false; });
+  });
+  applyFilters();
+})();
+</script>
+</body>
+</html>

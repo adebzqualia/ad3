@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "country": "Spain",
+  "status": "INDETERMINATE",
+  "integrity_status": "INDETERMINATE",
+  "input_status": "INDETERMINATE",
+  "original_file": "C:\\Users\\adnan\\Documents\\ChatGPT\\POPS_AD3\\demo\\originals\\Spain.xlsx",
+  "returned_file": "(not supplied)",
+  "original_sha256": "",
+  "returned_sha256": "",
+  "kpi_sheet": "Not detected",
+  "kpi_header_row": null,
+  "kpi_input_columns": 0,
+  "summary": {
+    "finding_groups": 1,
+    "primary_deviations": 0,
+    "invalid_inputs": 0,
+    "valid_changes": 0,
+    "symptoms": 0,
+    "verification_errors": 1
+  },
+  "groups": [
+    {
+      "category": "verification_error",
+      "code": "pair_not_verifiable",
+      "title": "Country workbook pair could not be verified",
+      "severity": "critical",
+      "count": 1,
+      "sheet": "Workbook",
+      "range": "",
+      "summary": "No matching returned workbook was found.",
+      "samples": [
+        {
+          "cell": "",
+          "kpi": "",
+          "period": "",
+          "expected": "Readable .xlsx original and returned files",
+          "actual": "No matching returned workbook was found.",
+          "detail": "The pair could not be verified. It was not treated as a pass."
+        }
+      ],
+      "omitted_count": 0
+    }
+  ],
+  "invalid_input_groups": [],
+  "valid_change_groups": [],
+  "symptom_groups": [],
+  "coverage_notes": [
+    "No integrity conclusion was issued because this workbook pair could not be read and compared."
+  ],
+  "report_file": "countries/spain.html"
+}
