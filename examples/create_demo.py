@@ -50,31 +50,31 @@ def baseline(path: Path) -> None:
 
 def main() -> None:
     root = Path(__file__).resolve().parents[1] / "demo"
-    originals = root / "originals"
-    returned = root / "returned"
-    originals.mkdir(parents=True, exist_ok=True)
-    returned.mkdir(parents=True, exist_ok=True)
+    sent = root / "data" / "sent"
+    received = root / "data" / "received"
+    sent.mkdir(parents=True, exist_ok=True)
+    received.mkdir(parents=True, exist_ok=True)
 
     for country in ("France", "Belgium", "Spain"):
-        baseline(originals / f"{country}.xlsx")
+        baseline(sent / f"{country}.xlsx")
 
-    shutil.copyfile(originals / "France.xlsx", returned / "France.xlsx")
-    france = load_workbook(returned / "France.xlsx")
+    shutil.copyfile(sent / "France.xlsx", received / "France.xlsx")
+    france = load_workbook(received / "France.xlsx")
     france["KPI Data"]["E5"] = 125
     france["KPI Data"]["F6"] = 90
     france["KPI Data"]["G7"] = 0.42
-    france.save(returned / "France.xlsx")
+    france.save(received / "France.xlsx")
     france.close()
 
-    shutil.copyfile(originals / "Belgium.xlsx", returned / "Belgium.xlsx")
-    belgium = load_workbook(returned / "Belgium.xlsx")
+    shutil.copyfile(sent / "Belgium.xlsx", received / "Belgium.xlsx")
+    belgium = load_workbook(received / "Belgium.xlsx")
     belgium["KPI Data"]["E5"] = "=40+2"
     belgium["KPI Data"]["H5"] = 999
     belgium["KPI Data"]["A6"] = "VOL_999"
     for row in range(2, 302):
         belgium["Calculation"].cell(row, 2, f"='KPI Data'!E5*{row + 1}")
     belgium.create_sheet("Unexpected notes")["A1"] = "Added worksheet"
-    belgium.save(returned / "Belgium.xlsx")
+    belgium.save(received / "Belgium.xlsx")
     belgium.close()
 
     print(f"Created demo inputs under {root}")
@@ -82,4 +82,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

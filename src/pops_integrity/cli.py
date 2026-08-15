@@ -13,6 +13,9 @@ from .comparator import compare_country
 from .html_report import write_country_report, write_global_report
 
 
+DEFAULT_DATA_DIR = Path("data")
+
+
 def _slugify(value: str) -> str:
     normalized = unicodedata.normalize("NFKD", value)
     ascii_text = "".join(ch for ch in normalized if not unicodedata.combining(ch))
@@ -138,18 +141,32 @@ def write_report_bundle(reports: list[dict[str, Any]], output_dir: Path) -> None
     )
 
 
-def _same_stem_pairs(
-    originals_dir: Path,
-    returned_dir: Path,
+def _xlsx_by_filename(directory: Path) -> dict[str, Path]:
+    files: dict[str, Path] = {}
+    for path in sorted(directory.iterdir(), key=lambda item: item.name.casefold()):
+        if not path.is_file() or path.suffix.casefold() != ".xlsx":
+            continue
+        key = path.name.casefold()
+        if key in files:
+            raise ValueError(
+                f"Duplicate case-insensitive .xlsx filename in {directory}: {path.name}"
+            )
+        files[key] = path
+    return files
+
+
+def _same_filename_pairs(
+    sent_dir: Path,
+    received_dir: Path,
 ) -> list[tuple[str, Path | None, Path | None]]:
-    originals = {path.stem.casefold(): path for path in originals_dir.glob("*.xlsx")}
-    returned = {path.stem.casefold(): path for path in returned_dir.glob("*.xlsx")}
+    sent = _xlsx_by_filename(sent_dir)
+    received = _xlsx_by_filename(received_dir)
     pairs: list[tuple[str, Path | None, Path | None]] = []
-    for key in sorted(set(originals) | set(returned)):
-        original = originals.get(key)
-        return_file = returned.get(key)
-        display = (return_file or original).stem if (return_file or original) else key
-        pairs.append((display, original, return_file))
+    for key in sorted(set(sent) | set(received)):
+        sent_file = sent.get(key)
+        received_file = received.get(key)
+        display = (received_file or sent_file).stem if (received_file or sent_file) else key
+        pairs.append((display, sent_file, received_file))
     return pairs
 
 
@@ -157,17 +174,31 @@ def _csv_pairs(csv_path: Path) -> list[tuple[str, Path | None, Path | None]]:
     pairs: list[tuple[str, Path | None, Path | None]] = []
     with csv_path.open("r", encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
-        required = {"country", "original", "returned"}
-        if not reader.fieldnames or not required.issubset(reader.fieldnames):
-            raise ValueError("Pairs CSV must contain country, original, and returned columns.")
+        fieldnames = set(reader.fieldnames or [])
+        if {"country", "sent", "received"}.issubset(fieldnames):
+            sent_column, received_column = "sent", "received"
+        elif {"country", "original", "returned"}.issubset(fieldnames):
+            sent_column, received_column = "original", "returned"
+        else:
+            raise ValueError(
+                "Pairs CSV must contain country, sent, and received columns."
+            )
         for row_number, row in enumerate(reader, start=2):
             country = (row.get("country") or "").strip()
-            original_text = (row.get("original") or "").strip()
-            returned_text = (row.get("returned") or "").strip()
-            original = (csv_path.parent / original_text).resolve() if original_text else None
-            returned = (csv_path.parent / returned_text).resolve() if returned_text else None
-            fallback = returned or original
-            pairs.append((country or (fallback.stem if fallback else f"CSV row {row_number}"), original, returned))
+            sent_text = (row.get(sent_column) or "").strip()
+            received_text = (row.get(received_column) or "").strip()
+            sent_file = (csv_path.parent / sent_text).resolve() if sent_text else None
+            received_file = (
+                (csv_path.parent / received_text).resolve() if received_text else None
+            )
+            fallback = received_file or sent_file
+            pairs.append(
+                (
+                    country or (fallback.stem if fallback else f"CSV row {row_number}"),
+                    sent_file,
+                    received_file,
+                )
+            )
     return pairs
 
 
@@ -176,19 +207,21 @@ def _reports_from_pairs(
     sample_limit: int,
 ) -> list[dict[str, Any]]:
     reports: list[dict[str, Any]] = []
-    for country, original, returned in pairs:
-        if original is None or returned is None:
-            missing = "original" if original is None else "returned"
+    for country, sent_file, received_file in pairs:
+        if sent_file is None or received_file is None:
+            missing = "sent" if sent_file is None else "received"
             reports.append(
                 _error_report(
                     country,
-                    original,
-                    returned,
+                    sent_file,
+                    received_file,
                     f"No matching {missing} workbook was found.",
                 )
             )
         else:
-            reports.append(_compare_safely(country, original, returned, sample_limit))
+            reports.append(
+                _compare_safely(country, sent_file, received_file, sample_limit)
+            )
     reports.sort(key=lambda item: item["country"].casefold())
     return reports
 
@@ -204,30 +237,38 @@ def _exit_code(reports: list[dict[str, Any]]) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="pops-integrity",
-        description="Compare returned POPS .xlsx workbooks with their exact country originals.",
+        description="Compare received POPS .xlsx workbooks with the matching files from data/sent.",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    pair = subparsers.add_parser("pair", help="Compare one original/returned pair.")
-    pair.add_argument("original", type=Path)
-    pair.add_argument("returned", type=Path)
-    pair.add_argument("--country", help="Country label; defaults to the returned filename.")
+    pair = subparsers.add_parser("pair", help="Compare one sent/received pair.")
+    pair.add_argument("sent", type=Path)
+    pair.add_argument("received", type=Path)
+    pair.add_argument("--country", help="Country label; defaults to the received filename.")
     pair.add_argument("--output", type=Path, default=Path("reports"))
     pair.add_argument("--sample-limit", type=int, default=80)
 
-    batch = subparsers.add_parser("batch", help="Compare several country pairs.")
-    source = batch.add_mutually_exclusive_group(required=True)
+    batch = subparsers.add_parser(
+        "batch",
+        help="Compare country files from data/sent and data/received (default).",
+    )
+    source = batch.add_mutually_exclusive_group(required=False)
     source.add_argument(
         "--pairs-csv",
         type=Path,
-        help="CSV with country, original, returned columns; paths are relative to the CSV.",
+        help="CSV with country, sent, received columns; paths are relative to the CSV.",
+    )
+    source.add_argument(
+        "--data-dir",
+        type=Path,
+        help="Root containing sent/ and received/ folders; defaults to ./data.",
     )
     source.add_argument(
         "--directories",
         nargs=2,
-        metavar=("ORIGINALS_DIR", "RETURNED_DIR"),
+        metavar=("SENT_DIR", "RECEIVED_DIR"),
         type=Path,
-        help="Pair .xlsx files by identical filename stem.",
+        help="Override the sent and received directories.",
     )
     batch.add_argument("--output", type=Path, default=Path("reports"))
     batch.add_argument("--sample-limit", type=int, default=80)
@@ -235,22 +276,34 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> None:
-    args = build_parser().parse_args(argv)
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    if not arguments:
+        arguments = ["batch"]
+    elif arguments[0].startswith("-") and arguments[0] not in {"-h", "--help"}:
+        arguments.insert(0, "batch")
+    args = build_parser().parse_args(arguments)
     if args.sample_limit < 1:
         raise SystemExit("--sample-limit must be at least 1")
 
     if args.command == "pair":
-        country = args.country or args.returned.stem
-        reports = [_compare_safely(country, args.original, args.returned, args.sample_limit)]
+        country = args.country or args.received.stem
+        reports = [_compare_safely(country, args.sent, args.received, args.sample_limit)]
         output = args.output
     else:
         if args.pairs_csv:
             pairs = _csv_pairs(args.pairs_csv.resolve())
         else:
-            originals_dir, returned_dir = (path.resolve() for path in args.directories)
-            if not originals_dir.is_dir() or not returned_dir.is_dir():
-                raise SystemExit("Both --directories paths must exist and be directories.")
-            pairs = _same_stem_pairs(originals_dir, returned_dir)
+            if args.directories:
+                sent_dir, received_dir = (path.resolve() for path in args.directories)
+            else:
+                data_dir = (args.data_dir or DEFAULT_DATA_DIR).resolve()
+                sent_dir, received_dir = data_dir / "sent", data_dir / "received"
+            if not sent_dir.is_dir() or not received_dir.is_dir():
+                raise SystemExit(
+                    "Expected workbook folders were not found. Create both "
+                    f"'{sent_dir}' and '{received_dir}'."
+                )
+            pairs = _same_filename_pairs(sent_dir, received_dir)
         reports = _reports_from_pairs(pairs, args.sample_limit)
         output = args.output
 

@@ -1,7 +1,7 @@
 # POPS Integrity Checker
 
-A small, deterministic Python tool that compares each returned POPS `.xlsx`
-workbook with the exact original sent to that country. It produces one visual
+A small, deterministic Python tool that compares each received POPS `.xlsx`
+workbook with the exact matching workbook in `data/sent`. It produces one visual
 HTML report per country and a global dashboard.
 
 The V1 rule is intentionally conservative:
@@ -25,26 +25,59 @@ python -m venv .venv
 python -m pip install -e .
 ```
 
-## Compare one country
+## Expected folders
 
-```powershell
-pops-integrity pair original.xlsx returned.xlsx --country France --output reports
+Place identically named country files in these folders:
+
+```text
+data/
+  sent/
+    France.xlsx
+    Belgium.xlsx
+  received/
+    France.xlsx
+    Belgium.xlsx
 ```
 
-## Compare a directory batch
+The filename is the pairing key and, by default, the country label.
 
-Files are paired by identical filename stem:
+## Run the default batch
+
+From the project directory, either command reads `data/sent` and
+`data/received` and writes the reports under `reports/`:
 
 ```powershell
-pops-integrity batch --directories originals returned --output reports
+pops-integrity
+pops-integrity batch
 ```
 
-For different filenames, use a UTF-8 CSV. Paths are relative to the CSV file:
+## Compare one country explicitly
+
+```powershell
+pops-integrity pair data/sent/France.xlsx data/received/France.xlsx --country France --output reports
+```
+
+## Override the default data location
+
+Use another root that contains its own `sent/` and `received/` folders:
+
+```powershell
+pops-integrity batch --data-dir another-data-folder --output reports
+```
+
+You can also provide the two directories directly:
+
+```powershell
+pops-integrity batch --directories another-sent-folder another-received-folder --output reports
+```
+
+For files that cannot share the same name, use a UTF-8 CSV. Paths are relative
+to the CSV file:
 
 ```csv
-country,original,returned
-France,originals/France_original.xlsx,returned/France_returned.xlsx
-Belgium,originals/Belgium_original.xlsx,returned/Belgium_returned.xlsx
+country,sent,received
+France,sent-files/France_original.xlsx,received-files/France_returned.xlsx
+Belgium,sent-files/Belgium_original.xlsx,received-files/Belgium_returned.xlsx
 ```
 
 ```powershell
@@ -75,4 +108,3 @@ Not yet compared:
   yet been supplied.
 
 The source workbooks are never saved or recalculated.
-

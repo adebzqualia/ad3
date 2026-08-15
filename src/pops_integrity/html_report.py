@@ -706,10 +706,10 @@ def write_country_report(
     metadata = (
         ("Detected KPI sheet", _present(report.get("kpi_sheet"))),
         ("KPI header row", _present(report.get("kpi_header_row"))),
-        ("Original workbook", _present(report.get("original_file"), "Not provided")),
-        ("Returned workbook", _present(report.get("returned_file"), "Not provided")),
-        ("Original SHA-256", _present(report.get("original_sha256"), "Not available")),
-        ("Returned SHA-256", _present(report.get("returned_sha256"), "Not available")),
+        ("Sent workbook", _present(report.get("original_file"), "Not provided")),
+        ("Received workbook", _present(report.get("returned_file"), "Not provided")),
+        ("Sent SHA-256", _present(report.get("original_sha256"), "Not available")),
+        ("Received SHA-256", _present(report.get("returned_sha256"), "Not available")),
     )
     metadata_html = "".join(
         f'<div><dt>{_text(label)}</dt><dd class="{"hash" if "SHA" in label else ""}">{_text(value)}</dd></div>'

@@ -4,7 +4,7 @@
   "status": "INDETERMINATE",
   "integrity_status": "INDETERMINATE",
   "input_status": "INDETERMINATE",
-  "original_file": "C:\\Users\\adnan\\Documents\\ChatGPT\\POPS_AD3\\demo\\originals\\Spain.xlsx",
+  "original_file": "C:\\Users\\adnan\\Documents\\ChatGPT\\POPS_AD3\\demo\\data\\sent\\Spain.xlsx",
   "returned_file": "(not supplied)",
   "original_sha256": "",
   "returned_sha256": "",
@@ -28,14 +28,14 @@
       "count": 1,
       "sheet": "Workbook",
       "range": "",
-      "summary": "No matching returned workbook was found.",
+      "summary": "No matching received workbook was found.",
       "samples": [
         {
           "cell": "",
           "kpi": "",
           "period": "",
           "expected": "Readable .xlsx original and returned files",
-          "actual": "No matching returned workbook was found.",
+          "actual": "No matching received workbook was found.",
           "detail": "The pair could not be verified. It was not treated as a pass."
         }
       ],

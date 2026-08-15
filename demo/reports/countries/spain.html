@@ -255,7 +255,7 @@ noscript { display: block; margin: 1rem 0; padding: .8rem; color: var(--amber); 
     <section class="report-section" id="workbook-context">
       <div class="section-heading"><div><p class="section-eyebrow">Detection context</p><h2>Workbooks and KPI table</h2>
         <p>The detected KPI sheet and header anchor the authorized-input comparison; hashes identify the exact files used.</p></div></div>
-      <dl class="metadata-grid"><div><dt>Detected KPI sheet</dt><dd class="">Not detected</dd></div><div><dt>KPI header row</dt><dd class="">Not detected</dd></div><div><dt>Original workbook</dt><dd class="">C:\Users\adnan\Documents\ChatGPT\POPS_AD3\demo\originals\Spain.xlsx</dd></div><div><dt>Returned workbook</dt><dd class="">(not supplied)</dd></div><div><dt>Original SHA-256</dt><dd class="hash">Not available</dd></div><div><dt>Returned SHA-256</dt><dd class="hash">Not available</dd></div></dl>
+      <dl class="metadata-grid"><div><dt>Detected KPI sheet</dt><dd class="">Not detected</dd></div><div><dt>KPI header row</dt><dd class="">Not detected</dd></div><div><dt>Sent workbook</dt><dd class="">C:\Users\adnan\Documents\ChatGPT\POPS_AD3\demo\data\sent\Spain.xlsx</dd></div><div><dt>Received workbook</dt><dd class="">(not supplied)</dd></div><div><dt>Sent SHA-256</dt><dd class="hash">Not available</dd></div><div><dt>Received SHA-256</dt><dd class="hash">Not available</dd></div></dl>
     </section>
 
     <section class="report-section" id="summary-counts">
@@ -295,7 +295,7 @@ noscript { display: block; margin: 1rem 0; padding: .8rem; color: var(--amber); 
          data-kind="primary"
          data-severity="critical"
          data-category="verification_error"
-         data-search="verification_error pair_not_verifiable country workbook pair could not be verified critical workbook not available no matching returned workbook was found.    readable .xlsx original and returned files no matching returned workbook was found. the pair could not be verified. it was not treated as a pass.">
+         data-search="verification_error pair_not_verifiable country workbook pair could not be verified critical workbook not available no matching received workbook was found.    readable .xlsx original and returned files no matching received workbook was found. the pair could not be verified. it was not treated as a pass.">
   <summary>
     <span class="finding-summary-copy">
       <span class="finding-kicker">verification_error <span aria-hidden="true">·</span> pair_not_verifiable</span>
@@ -309,13 +309,13 @@ noscript { display: block; margin: 1rem 0; padding: .8rem; color: var(--amber); 
     </span>
   </summary>
   <div class="finding-body">
-    <p class="finding-description">No matching returned workbook was found.</p>
+    <p class="finding-description">No matching received workbook was found.</p>
     <dl class="finding-facts">
       <div><dt>Sheet</dt><dd>Workbook</dd></div>
       <div><dt>Range</dt><dd>Not available</dd></div>
       <div><dt>Grouped count</dt><dd>1</dd></div>
     </dl>
-    <div class="sample-table-wrap"><table class="sample-table"><caption>Representative cell-level evidence</caption><thead><tr><th scope="col">Cell</th><th scope="col">KPI</th><th scope="col">Period</th><th scope="col">Expected</th><th scope="col">Returned</th><th scope="col">Detail</th></tr></thead><tbody><tr><td class=""></td><td class=""></td><td class=""></td><td class="value-cell">Readable .xlsx original and returned files</td><td class="value-cell">No matching returned workbook was found.</td><td class="">The pair could not be verified. It was not treated as a pass.</td></tr></tbody></table></div>
+    <div class="sample-table-wrap"><table class="sample-table"><caption>Representative cell-level evidence</caption><thead><tr><th scope="col">Cell</th><th scope="col">KPI</th><th scope="col">Period</th><th scope="col">Expected</th><th scope="col">Returned</th><th scope="col">Detail</th></tr></thead><tbody><tr><td class=""></td><td class=""></td><td class=""></td><td class="value-cell">Readable .xlsx original and returned files</td><td class="value-cell">No matching received workbook was found.</td><td class="">The pair could not be verified. It was not treated as a pass.</td></tr></tbody></table></div>
     
   </div>
 </details><p class="filtered-empty" hidden>No groups match the current filters.</p></div>
